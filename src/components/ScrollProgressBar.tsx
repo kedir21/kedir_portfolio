@@ -34,7 +34,7 @@ export default function ScrollProgressBar() {
     >
       <div
         ref={barRef}
-        className="h-full w-full origin-left scale-x-0 bg-gradient-to-r from-[#C81E2B] via-[#E7C6B5] to-[#F6F2EA]"
+        className="h-full w-full origin-left scale-x-0 bg-gradient-to-r from-[#FF4D1C] via-[#F5F1E8] to-[#FF4D1C]"
       />
     </div>
   );

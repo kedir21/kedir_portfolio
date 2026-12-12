@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowRight, ArrowUpRight, Github, Linkedin, Mail, Send } from 'lucide-react';
-import { PROFILE, PROJECTS, ProjectItem } from '../data/portfolioData';
+import { PROFILE, ProjectItem } from '../data/portfolioData';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -10,15 +10,42 @@ interface HeroProps {
   onSelectProject?: (project: ProjectItem) => void;
 }
 
-export default function Hero({ onSelectProject }: HeroProps) {
+const CALLOUTS = [
+  {
+    label: 'Full-Stack\nDeveloper',
+    href: '#about',
+    desktopPos: 'md:top-[19%] md:right-[3%] lg:right-[7%]',
+  },
+  {
+    label: 'React &\nNext.js',
+    href: '#skills',
+    desktopPos: 'md:top-[41%] md:left-[2%] lg:left-[5%]',
+  },
+  {
+    label: 'Node.js &\nMySQL',
+    href: '#skills',
+    desktopPos: 'md:top-[52%] md:right-[1%] lg:right-[4%]',
+  },
+  {
+    label: 'UI/UX\nEngineering',
+    href: '#projects',
+    desktopPos: 'md:top-[64%] md:left-[3%] lg:left-[7%]',
+  },
+  {
+    label: 'Addis Ababa\n· Remote',
+    href: '#contact',
+    desktopPos: 'md:top-[71%] md:right-[2%] lg:right-[6%]',
+  },
+];
+
+export default function Hero(_props: HeroProps) {
   const sectionRef = useRef<HTMLElement>(null);
-  const portraitRef = useRef<HTMLDivElement>(null);
-  const word1Ref = useRef<HTMLSpanElement>(null);
-  const word2Ref = useRef<HTMLSpanElement>(null);
-  const word3Ref = useRef<HTMLSpanElement>(null);
-  const floatCodeRef = useRef<HTMLDivElement>(null);
-  const floatProjectRef = useRef<HTMLButtonElement>(null);
-  const haloRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const portraitGroupRef = useRef<SVGGElement>(null);
+  const helloTextRef = useRef<SVGTextElement>(null);
+  const backArcRef = useRef<SVGPathElement>(null);
+  const frontArcRef = useRef<SVGPathElement>(null);
+  const foregroundTypeRef = useRef<HTMLDivElement>(null);
 
   const [imgSrc, setImgSrc] = useState(PROFILE.portraitUrl);
   const [imgFailed, setImgFailed] = useState(false);
@@ -36,104 +63,114 @@ export default function Hero({ onSelectProject }: HeroProps) {
     if (prefersReduced || !sectionRef.current) return;
 
     const ctx = gsap.context(() => {
-      // Choreographed opening entrance timeline
       const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
 
-      tl.from('.hero-meta', {
-        y: 14,
-        opacity: 0,
-        duration: 0.6,
-        stagger: 0.08,
-      })
-        .from(
-          '.hero-word-inner',
+      // Animate orbital stroke paths drawing in
+      [backArcRef.current, frontArcRef.current].forEach((pathEl) => {
+        if (!pathEl) return;
+        const length = pathEl.getTotalLength();
+        gsap.set(pathEl, { strokeDasharray: length, strokeDashoffset: length });
+      });
+
+      if (helloTextRef.current) {
+        tl.from(helloTextRef.current, {
+          y: 26,
+          opacity: 0,
+          duration: 0.85,
+        });
+      }
+
+      if (portraitGroupRef.current) {
+        tl.from(
+          portraitGroupRef.current,
           {
-            yPercent: 112,
+            y: 36,
             opacity: 0,
-            duration: 0.95,
-            stagger: 0.11,
-          },
-          '-=0.35'
-        )
-        .from(
-          portraitRef.current,
-          {
-            scale: 1.06,
-            y: 28,
-            opacity: 0,
-            duration: 1.1,
+            duration: 1.0,
             ease: 'power2.out',
-          },
-          '-=0.85'
-        )
-        .from(
-          '.hero-dossier',
-          {
-            y: 22,
-            opacity: 0,
-            duration: 0.75,
-            stagger: 0.1,
-          },
-          '-=0.55'
-        )
-        .from(
-          '.hero-float-layer',
-          {
-            y: 28,
-            opacity: 0,
-            duration: 0.75,
-            stagger: 0.14,
           },
           '-=0.55'
         );
+      }
 
-      // Connected multi-plane scroll parallax leading into Act II
-      const scrollOpts = {
+      if (backArcRef.current) {
+        tl.to(
+          backArcRef.current,
+          {
+            strokeDashoffset: 0,
+            duration: 0.9,
+            ease: 'power2.inOut',
+          },
+          '-=0.7'
+        );
+      }
+
+      if (frontArcRef.current) {
+        tl.to(
+          frontArcRef.current,
+          {
+            strokeDashoffset: 0,
+            duration: 0.85,
+            ease: 'power2.inOut',
+          },
+          '-=0.55'
+        );
+      }
+
+      if (foregroundTypeRef.current) {
+        tl.from(
+          '.hero-name-word',
+          {
+            yPercent: 105,
+            opacity: 0,
+            duration: 0.85,
+            stagger: 0.12,
+          },
+          '-=0.65'
+        );
+      }
+
+      tl.from(
+        '.hero-callout',
+        {
+          scale: 0.92,
+          y: 16,
+          opacity: 0,
+          duration: 0.6,
+          stagger: 0.08,
+        },
+        '-=0.5'
+      ).from(
+        '.hero-action-footer',
+        {
+          y: 18,
+          opacity: 0,
+          duration: 0.65,
+        },
+        '-=0.45'
+      );
+
+      // Cohesive scroll-linked depth separation into Act II
+      const scrollTriggerConfig = {
         trigger: sectionRef.current,
         start: 'top top',
         end: 'bottom top',
         scrub: true,
       };
 
-      if (word1Ref.current) {
-        gsap.to(word1Ref.current, { x: -46, opacity: 0.35, ease: 'none', scrollTrigger: scrollOpts });
-      }
-      if (word2Ref.current) {
-        gsap.to(word2Ref.current, { x: 48, opacity: 0.35, ease: 'none', scrollTrigger: scrollOpts });
-      }
-      if (word3Ref.current) {
-        gsap.to(word3Ref.current, { y: -24, ease: 'none', scrollTrigger: scrollOpts });
-      }
-      if (portraitRef.current) {
-        gsap.to(portraitRef.current, {
-          yPercent: -8,
-          scale: 0.96,
+      if (stageRef.current) {
+        gsap.to(stageRef.current, {
+          yPercent: -6,
           ease: 'none',
-          scrollTrigger: scrollOpts,
+          scrollTrigger: scrollTriggerConfig,
         });
       }
-      if (haloRef.current) {
-        gsap.to(haloRef.current, {
-          scale: 1.15,
-          opacity: 0.55,
+
+      if (foregroundTypeRef.current) {
+        gsap.to(foregroundTypeRef.current, {
+          y: -34,
           ease: 'none',
-          scrollTrigger: scrollOpts,
-        });
-      }
-      if (floatCodeRef.current) {
-        gsap.to(floatCodeRef.current, {
-          y: -64,
-          rotate: -4,
-          ease: 'none',
-          scrollTrigger: scrollOpts,
-        });
-      }
-      if (floatProjectRef.current) {
-        gsap.to(floatProjectRef.current, {
-          y: -85,
-          rotate: 3,
-          ease: 'none',
-          scrollTrigger: scrollOpts,
+          scrollTrigger: scrollTriggerConfig,
         });
       }
     }, sectionRef);
@@ -145,306 +182,313 @@ export default function Hero({ onSelectProject }: HeroProps) {
     <section
       id="hero"
       ref={sectionRef}
-      className="relative overflow-x-clip bg-[radial-gradient(ellipse_78%_72%_at_56%_42%,#6B131B_0%,#39090E_46%,#160406_100%)] text-[#F6F2EA]"
+      className="relative overflow-x-clip bg-[#0C0C0E] text-[#F5F1E8]"
     >
-      {/* Subtle architectural concentric orbital rings behind stage */}
+      {/* Subtle studio key-light & deep matte vignette */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 overflow-hidden"
-      >
-        <div className="absolute top-1/2 left-1/2 h-[540px] w-[540px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#F6F2EA]/[0.06] sm:h-[680px] sm:w-[680px]" />
-        <div className="absolute top-1/2 left-1/2 h-[820px] w-[820px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#F6F2EA]/[0.035] hidden lg:block" />
-      </div>
-
-      {/* Warm studio rim-lighting glow behind Kedir's portrait */}
-      <div
-        ref={haloRef}
-        aria-hidden="true"
-        className="pointer-events-none absolute top-14 left-1/2 h-[560px] w-[560px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle_at_50%_42%,rgba(231,198,181,0.18)_0%,rgba(168,31,42,0.34)_38%,rgba(22,4,6,0)_72%)] lg:left-[56%]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_56%_58%_at_50%_38%,rgba(245,241,232,0.08)_0%,rgba(255,77,28,0.035)_38%,rgba(12,12,14,0.92)_76%)]"
       />
 
-      <div className="relative mx-auto max-w-7xl px-6 pt-8 pb-16 lg:px-10 lg:pt-10 lg:pb-20">
-        {/* Top Architectural Coordinates Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#F6F2EA]/10 pb-4 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#E7C6B5]">
-          <p className="hero-meta">
-            {PROFILE.location}
-            <span className="mx-2.5 text-[#F6F2EA]/30" aria-hidden="true">
-              ·
-            </span>
-            <span className="font-mono-tabular text-[#D6CEC5]">09°01′N 38°44′E</span>
-          </p>
-          <p className="hero-meta text-[#F6F2EA]">{PROFILE.availability}</p>
-        </div>
+      {/* Unified subtle editorial film grain overlay */}
+      <svg
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.045] mix-blend-screen"
+      >
+        <filter id="editorialGrain">
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.82"
+            numOctaves="3"
+            stitchTiles="stitch"
+          />
+        </filter>
+        <rect width="100%" height="100%" filter="url(#editorialGrain)" />
+      </svg>
 
-        {/* Multi-Plane Editorial Stage */}
-        <div className="relative mt-8 grid grid-cols-1 items-end gap-8 lg:mt-10 lg:min-h-[600px] lg:grid-cols-12">
-          {/* Depth Plane 1: Monumental Background Typography (behind portrait shoulders) */}
-          <div className="relative z-0 lg:col-span-12 lg:pointer-events-none">
-            <h1 className="font-editorial font-semibold uppercase leading-[0.86] tracking-[-0.02em] text-[#F6F2EA] select-none">
-              <span className="block overflow-hidden text-[clamp(3.3rem,9.2vw,7.6rem)]">
-                <span ref={word1Ref} className="hero-word-inner block">
-                  Designing
+      {/* Main Centered Editorial Stage */}
+      <div
+        ref={stageRef}
+        className="relative mx-auto flex min-h-[calc(100vh-4rem)] max-w-5xl flex-col justify-between px-4 pt-4 pb-10 sm:px-8 lg:pt-6"
+      >
+        {/* Center Composition: SVG Curved Hello + Sweeping Orbit Arc + Monochrome Portrait + Flanking Callouts */}
+        <div className="relative mx-auto w-full max-w-[820px] pt-2">
+          {/* Desktop Flanking Interactive Capability Callouts */}
+          {CALLOUTS.map((item) => (
+            <a
+              key={item.label}
+              href={item.href}
+              className={`hero-callout group absolute z-30 hidden md:inline-flex items-center rounded-xl border border-[#FF4D1C]/50 bg-[#121215]/88 px-4 py-2 text-center text-xs font-medium leading-tight text-[#F5F1E8] backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#FF4D1C] hover:bg-[#1B1210] ${item.desktopPos}`}
+            >
+              {/* Vermilion corner pointer accent inspired by reference */}
+              <span
+                aria-hidden="true"
+                className="absolute -bottom-1 -left-1 h-2.5 w-2.5 rounded-tr-sm rounded-bl-md bg-[#FF4D1C] transition-transform duration-200 group-hover:scale-125"
+              />
+              <span className="whitespace-pre-line">{item.label}</span>
+            </a>
+          ))}
+
+          {/* Unified SVG Composition: Back Orbit Arc + Monochrome Portrait + Curved Hello + Front Arrow */}
+          <svg
+            viewBox="0 0 900 840"
+            role="img"
+            aria-label={`${PROFILE.name} — ${PROFILE.role}`}
+            className="mx-auto block h-auto w-full max-w-[740px]"
+          >
+            <defs>
+              {/* High-contrast monochrome silver-gelatin darkroom filter */}
+              <filter id="silverGelatinBW" colorInterpolationFilters="sRGB">
+                <feColorMatrix
+                  type="matrix"
+                  values="
+                    0.299 0.587 0.114 0 0
+                    0.299 0.587 0.114 0 0
+                    0.299 0.587 0.114 0 0
+                    0     0     0     1 0
+                  "
+                />
+                <feComponentTransfer>
+                  <feFuncR type="linear" slope="1.26" intercept="-0.09" />
+                  <feFuncG type="linear" slope="1.26" intercept="-0.09" />
+                  <feFuncB type="linear" slope="1.26" intercept="-0.09" />
+                </feComponentTransfer>
+              </filter>
+
+              {/* Soft anatomical contour feathering + bottom fade */}
+              <linearGradient
+                id="refPortraitFade"
+                x1="0"
+                y1="110"
+                x2="0"
+                y2="825"
+                gradientUnits="userSpaceOnUse"
+              >
+                <stop offset="0%" stopColor="white" stopOpacity="1" />
+                <stop offset="68%" stopColor="white" stopOpacity="1" />
+                <stop offset="90%" stopColor="white" stopOpacity="0.4" />
+                <stop offset="100%" stopColor="white" stopOpacity="0" />
+              </linearGradient>
+
+              <filter id="refFeather" x="-15%" y="-15%" width="130%" height="130%">
+                <feGaussianBlur stdDeviation="20" />
+              </filter>
+
+              <mask
+                id="refPortraitMask"
+                maskUnits="userSpaceOnUse"
+                x="140"
+                y="105"
+                width="620"
+                height="730"
+              >
+                <rect x="140" y="105" width="620" height="730" fill="black" />
+                <g filter="url(#refFeather)" fill="url(#refPortraitFade)">
+                  {/* Head & Cap */}
+                  <ellipse cx="452" cy="272" rx="116" ry="152" />
+                  {/* Shoulders & Crossed-presence Torso */}
+                  <path d="M 218 835 L 236 530 C 254 426, 336 382, 452 378 C 568 382, 650 426, 668 530 L 686 835 Z" />
+                </g>
+              </mask>
+
+              {/* Subtle chiaroscuro studio edge shading */}
+              <radialGradient id="refStudioChiaroscuro" cx="48%" cy="36%" r="52%">
+                <stop offset="50%" stopColor="#0C0C0E" stopOpacity="0" />
+                <stop offset="100%" stopColor="#0C0C0E" stopOpacity="0.72" />
+              </radialGradient>
+
+              {/* Curved Arch Path for "Hello" above head */}
+              <path id="helloArchPath" d="M 280 185 A 185 130 0 0 1 620 185" />
+            </defs>
+
+            {/* Layer 1: Upper-Right White Orbit Arc (sweeps behind shoulder) */}
+            <path
+              ref={backArcRef}
+              d="M 594 148 C 696 225, 704 375, 578 485"
+              fill="none"
+              stroke="#F5F1E8"
+              strokeWidth="4"
+              strokeLinecap="round"
+              opacity="0.92"
+            />
+
+            {/* Layer 2: Art-Directed Monochrome Studio Portrait */}
+            <g
+              ref={portraitGroupRef}
+              mask="url(#refPortraitMask)"
+              filter="url(#silverGelatinBW)"
+            >
+              {!imgFailed ? (
+                <g transform="rotate(-1.5 452 460)">
+                  <image
+                    href={imgSrc}
+                    x="152"
+                    y="105"
+                    width="600"
+                    height="900"
+                    preserveAspectRatio="xMidYMin slice"
+                    onError={handleImageError}
+                  />
+                </g>
+              ) : (
+                <rect x="200" y="140" width="500" height="680" fill="#1A1A1E" />
+              )}
+              <rect
+                x="140"
+                y="105"
+                width="620"
+                height="730"
+                fill="url(#refStudioChiaroscuro)"
+              />
+            </g>
+
+            {/* Layer 3: Curved "Hello" Display Type */}
+            <text
+              ref={helloTextRef}
+              fill="#F5F1E8"
+              fontSize="82"
+              fontWeight="800"
+              letterSpacing="2"
+              style={{ fontFamily: 'var(--font-sans)' }}
+            >
+              <textPath href="#helloArchPath" startOffset="50%" textAnchor="middle">
+                Hello
+              </textPath>
+            </text>
+
+            {/* Layer 4: Lower-Left Curved Orbit Arrow pointing to "I'm" */}
+            <path
+              ref={frontArcRef}
+              d="M 236 518 C 175 590, 175 695, 224 756 M 208 750 L 226 758 L 230 738"
+              fill="none"
+              stroke="#F5F1E8"
+              strokeWidth="4"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              opacity="0.92"
+            />
+          </svg>
+
+          {/* Overlapping Foreground Typography ("I'm Kedir") + Bottom-Right Action */}
+          <div
+            ref={foregroundTypeRef}
+            className="relative z-20 -mt-20 flex flex-col items-start justify-between gap-6 px-2 sm:-mt-28 md:flex-row md:items-end md:px-10 lg:-mt-32"
+          >
+            <h1 className="leading-[0.84] tracking-tight select-none">
+              <span className="block overflow-hidden">
+                <span className="hero-name-word block font-sans text-[clamp(3.2rem,8.5vw,5.4rem)] font-extrabold text-[#F5F1E8] drop-shadow-[0_12px_28px_rgba(0,0,0,0.85)]">
+                  I&apos;m
                 </span>
               </span>
-              <span className="block overflow-hidden text-[clamp(3.3rem,9.2vw,7.6rem)] lg:pl-[14%]">
-                <span
-                  ref={word2Ref}
-                  className="hero-word-inner block italic text-[#F3D7C7]"
-                >
-                  The Digital
+              <span className="block overflow-hidden">
+                <span className="hero-name-word block font-sans text-[clamp(4.1rem,11.5vw,7.4rem)] font-extrabold text-[#FF4D1C] drop-shadow-[0_14px_34px_rgba(0,0,0,0.85)]">
+                  {PROFILE.firstName}
                 </span>
               </span>
             </h1>
-          </div>
 
-          {/* Depth Plane 2: Center-Right Seamless Blended Studio Portrait */}
-          <div className="relative z-10 flex justify-center lg:pointer-events-none lg:absolute lg:inset-x-0 lg:bottom-0 lg:justify-center">
-            <div
-              ref={portraitRef}
-              className="relative w-full max-w-[340px] sm:max-w-[390px] lg:ml-[10%] lg:max-w-[420px]"
-            >
-              {!imgFailed ? (
-                <svg
-                  viewBox="80 35 864 1185"
-                  role="img"
-                  aria-label={`${PROFILE.name} — ${PROFILE.role}`}
-                  className="block h-auto w-full"
-                >
-                  <defs>
-                    {/* Studio contrast + warm oxblood tonal harmony */}
-                    <filter id="heroStudioGrade" colorInterpolationFilters="sRGB">
-                      <feColorMatrix
-                        type="matrix"
-                        values="
-                          1.05  0.02  0.00  0  0.01
-                          0.01  1.01  0.00  0  0.00
-                          0.00  0.00  0.96  0  0.00
-                          0     0     0     1  0
-                        "
-                      />
-                    </filter>
-
-                    {/* Vertical dissolve so torso melts invisibly into oxblood & foreground type */}
-                    <linearGradient
-                      id="heroPortraitFade"
-                      x1="0"
-                      y1="35"
-                      x2="0"
-                      y2="1205"
-                      gradientUnits="userSpaceOnUse"
-                    >
-                      <stop offset="0%" stopColor="white" stopOpacity="1" />
-                      <stop offset="62%" stopColor="white" stopOpacity="1" />
-                      <stop offset="86%" stopColor="white" stopOpacity="0.38" />
-                      <stop offset="100%" stopColor="white" stopOpacity="0" />
-                    </linearGradient>
-
-                    <filter id="heroSilhouetteFeather" x="-15%" y="-15%" width="130%" height="130%">
-                      <feGaussianBlur stdDeviation="28" />
-                    </filter>
-
-                    <mask
-                      id="heroPortraitMask"
-                      maskUnits="userSpaceOnUse"
-                      x="80"
-                      y="35"
-                      width="864"
-                      height="1185"
-                    >
-                      <rect x="80" y="35" width="864" height="1185" fill="black" />
-                      <g filter="url(#heroSilhouetteFeather)" fill="url(#heroPortraitFade)">
-                        {/* Cap & Head */}
-                        <ellipse cx="512" cy="340" rx="192" ry="252" />
-                        {/* Neck, Collar & Sloping Shoulders */}
-                        <path d="M 95 1220 L 95 900 C 120 695, 250 605, 512 595 C 774 605, 904 695, 929 900 L 929 1220 Z" />
-                      </g>
-                    </mask>
-
-                    {/* Subtle warm oxblood edge vignette */}
-                    <radialGradient id="heroRimVignette" cx="50%" cy="38%" r="54%">
-                      <stop offset="54%" stopColor="#160406" stopOpacity="0" />
-                      <stop offset="100%" stopColor="#160406" stopOpacity="0.65" />
-                    </radialGradient>
-                  </defs>
-
-                  <g mask="url(#heroPortraitMask)" filter="url(#heroStudioGrade)">
-                    <image
-                      href={imgSrc}
-                      x="0"
-                      y="0"
-                      width="1024"
-                      height="1536"
-                      preserveAspectRatio="xMidYMin slice"
-                      onError={handleImageError}
-                    />
-                    <rect
-                      x="80"
-                      y="35"
-                      width="864"
-                      height="1185"
-                      fill="url(#heroRimVignette)"
-                    />
-                  </g>
-                </svg>
-              ) : (
-                <div className="flex aspect-[3/4] w-full flex-col items-center justify-center rounded-2xl border border-[#F6F2EA]/20 bg-[#2A080C] p-8 text-center">
-                  <span className="font-editorial text-6xl font-semibold text-[#F6F2EA]">
-                    KN
-                  </span>
-                </div>
-              )}
-            </div>
-          </div>
-
-          {/* Depth Plane 3: Foreground Overlapping "EXPERIENCE." + Editorial Dossier */}
-          <div className="relative z-20 lg:col-span-7 lg:pt-28">
-            <div className="overflow-hidden">
-              <span
-                ref={word3Ref}
-                className="hero-word-inner block font-editorial text-[clamp(3.1rem,8.4vw,6.8rem)] font-semibold uppercase leading-[0.88] tracking-[-0.02em] text-[#F6F2EA] drop-shadow-[0_14px_32px_rgba(22,4,6,0.8)]"
+            {/* Bottom-Right Editorial Prompt + Arrow (matching reference) */}
+            <div className="hero-action-footer flex flex-col items-start gap-4 pb-2 md:items-end md:text-right">
+              <a
+                href="#projects"
+                className="group inline-flex items-center gap-3 text-base font-medium leading-snug text-[#F5F1E8] transition-colors hover:text-[#FF4D1C] sm:text-lg"
               >
-                Experience.
-              </span>
-            </div>
-
-            <div className="mt-6 max-w-lg space-y-5 rounded-2xl border border-[#F6F2EA]/15 bg-[#160406]/78 p-6 backdrop-blur-md">
-              <p className="hero-dossier text-sm leading-relaxed text-[#E4DCD3] sm:text-base">
-                {PROFILE.intro}{' '}
-                <span className="text-[#C7B9AE]">
-                  Specializing in React, Next.js, Node.js, and responsive full-stack
-                  architecture.
+                <span>
+                  Let&apos;s build your
+                  <br className="hidden sm:inline" /> digital future
                 </span>
-              </p>
+                <ArrowRight
+                  className="h-5 w-5 text-[#FF4D1C] transition-transform duration-200 group-hover:translate-x-1.5"
+                  aria-hidden="true"
+                />
+              </a>
 
-              <div className="hero-dossier flex flex-wrap items-center gap-3.5">
-                <a
-                  href="#projects"
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#F6F2EA] px-6 py-2.5 text-xs font-bold uppercase tracking-[0.15em] text-[#160406] whitespace-nowrap shrink-0 transition-transform duration-200 hover:scale-[1.03] hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F6F2EA]"
-                >
-                  <span>Explore My Work</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </a>
-
+              <div className="flex flex-wrap items-center gap-4 text-xs text-zinc-400">
                 <a
                   href={PROFILE.cvUrl}
                   download="Kedir_Nasir_CV.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#F6F2EA]/35 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.15em] text-[#F6F2EA] whitespace-nowrap shrink-0 transition-colors hover:border-[#F6F2EA] hover:bg-[#F6F2EA]/10"
+                  className="inline-flex items-center gap-1 font-semibold uppercase tracking-wider text-[#F5F1E8] transition-colors hover:text-[#FF4D1C]"
                 >
                   <span>Download CV</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  <ArrowUpRight className="h-3.5 w-3.5 text-[#FF4D1C]" aria-hidden="true" />
                 </a>
-              </div>
-
-              <div className="hero-dossier flex flex-wrap items-center gap-5 border-t border-[#F6F2EA]/10 pt-4 text-xs font-medium text-[#D6CEC5]">
+                <span aria-hidden="true" className="text-zinc-700">
+                  ·
+                </span>
                 <a
                   href={PROFILE.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 transition-colors hover:text-white"
+                  aria-label="GitHub"
+                  className="transition-colors hover:text-[#F5F1E8]"
                 >
-                  <Github className="h-3.5 w-3.5 text-[#E7C6B5]" aria-hidden="true" />
-                  <span>GitHub</span>
+                  <Github className="h-4 w-4" />
                 </a>
                 <a
                   href={PROFILE.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 transition-colors hover:text-white"
+                  aria-label="LinkedIn"
+                  className="transition-colors hover:text-[#F5F1E8]"
                 >
-                  <Linkedin className="h-3.5 w-3.5 text-[#E7C6B5]" aria-hidden="true" />
-                  <span>LinkedIn</span>
+                  <Linkedin className="h-4 w-4" />
                 </a>
                 <a
                   href={PROFILE.telegram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 transition-colors hover:text-white"
+                  aria-label="Telegram"
+                  className="transition-colors hover:text-[#F5F1E8]"
                 >
-                  <Send className="h-3.5 w-3.5 text-[#E7C6B5]" aria-hidden="true" />
-                  <span>Telegram</span>
+                  <Send className="h-4 w-4" />
                 </a>
                 <a
                   href={`mailto:${PROFILE.email}`}
-                  className="inline-flex items-center gap-1.5 transition-colors hover:text-white"
+                  aria-label="Email"
+                  className="transition-colors hover:text-[#F5F1E8]"
                 >
-                  <Mail className="h-3.5 w-3.5 text-[#E7C6B5]" aria-hidden="true" />
-                  <span>Email</span>
+                  <Mail className="h-4 w-4" />
                 </a>
               </div>
             </div>
           </div>
 
-          {/* Right Foreground Floating Depth Layers */}
-          <div className="relative z-20 hidden flex-col items-end gap-5 lg:col-span-5 lg:flex lg:pb-4">
-            {/* Floating Code Fragment */}
-            <div
-              ref={floatCodeRef}
-              aria-hidden="true"
-              className="hero-float-layer w-56 rounded-xl border border-[#F6F2EA]/20 bg-[#1B0609]/90 p-4 shadow-2xl backdrop-blur-md"
-            >
-              <div className="flex items-center justify-between border-b border-[#F6F2EA]/10 pb-2 text-[10px]">
-                <span className="font-semibold uppercase tracking-widest text-[#E7C6B5]">
-                  Kedir.tsx
-                </span>
-                <span className="font-mono-tabular text-[#C7B9AE]">Full-Stack</span>
-              </div>
-              <pre className="mt-2.5 font-mono-tabular text-[11px] leading-relaxed text-[#F6F2EA]/90">
-{`const craft = {
-  ui: 'React · Next.js',
-  api: 'Node · MySQL',
-  city: 'Addis Ababa'
-};`}
-              </pre>
-            </div>
-
-            {/* Interactive Floating Live Project Preview */}
-            <button
-              ref={floatProjectRef}
-              type="button"
-              onClick={() => onSelectProject?.(PROJECTS[0])}
-              className="hero-float-layer group w-56 overflow-hidden rounded-xl border border-[#F6F2EA]/20 bg-[#160406]/95 p-2 text-left shadow-2xl transition-colors hover:border-[#E7C6B5]"
-            >
-              <div className="aspect-[16/10] overflow-hidden rounded-lg bg-[#2A080C]">
-                <img
-                  src={PROJECTS[0].cover}
-                  alt={`${PROJECTS[0].title} featured preview`}
-                  referrerPolicy="no-referrer"
-                  className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+          {/* Mobile Responsive Callout Grid (visible on < md so nothing collides) */}
+          <div className="mt-8 grid grid-cols-2 gap-2.5 md:hidden">
+            {CALLOUTS.slice(0, 4).map((item) => (
+              <a
+                key={item.label}
+                href={item.href}
+                className="relative flex items-center justify-center rounded-xl border border-[#FF4D1C]/45 bg-[#121215]/90 px-3 py-2.5 text-center text-xs font-medium text-[#F5F1E8]"
+              >
+                <span
+                  aria-hidden="true"
+                  className="absolute -bottom-0.5 -left-0.5 h-2 w-2 rounded-tr-sm rounded-bl-md bg-[#FF4D1C]"
                 />
-              </div>
-              <div className="mt-2 flex items-center justify-between px-1 pb-0.5">
-                <div className="min-w-0">
-                  <p className="truncate text-[11px] font-semibold uppercase tracking-wider text-[#F6F2EA]">
-                    {PROJECTS[0].title}
-                  </p>
-                  <p className="truncate text-[10px] text-[#C7B9AE]">
-                    {PROJECTS[0].tech.slice(0, 3).join(' · ')}
-                  </p>
-                </div>
-                <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[#E7C6B5]" />
-              </div>
-            </button>
+                <span>{item.label.replace('\n', ' ')}</span>
+              </a>
+            ))}
           </div>
         </div>
       </div>
 
-      {/* Bottom Sheet Transition into Act II */}
-      <div className="relative z-20 rounded-t-[2rem] bg-[#F6F2EA] px-6 py-8 text-[#171412] sm:rounded-t-[2.75rem] lg:px-10">
+      {/* Smooth Sheet Transition into Act II (The Digital Architecture) */}
+      <div className="relative z-20 rounded-t-[2rem] bg-[#F6F2EA] px-6 py-7 text-[#171412] sm:rounded-t-[2.75rem] lg:px-10">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4">
           <p className="font-editorial text-2xl font-semibold tracking-tight sm:text-3xl">
-            <span className="italic text-[#8B1E24]">The Architecture</span>
+            <span className="italic text-[#FF4D1C]">The Architecture</span>
             <span className="mx-3 text-zinc-400" aria-hidden="true">
               —
             </span>
-            <span>Scroll to watch the stack unfold.</span>
+            <span>Scroll to explore the craft.</span>
           </p>
           <a
             href="#story"
-            className="text-xs font-semibold uppercase tracking-[0.16em] text-[#8B1E24] transition-colors hover:text-[#171412]"
+            className="text-xs font-semibold uppercase tracking-[0.16em] text-[#171412] transition-colors hover:text-[#FF4D1C]"
           >
-            Begin Story ↓
+            Continue Story ↓
           </a>
         </div>
       </div>
