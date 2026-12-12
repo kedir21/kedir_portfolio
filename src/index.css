@@ -15,8 +15,8 @@
   }
 
   body {
-    background-color: #0c0c0e;
-    color: #f5f1e8;
+    background-color: #160406;
+    color: #f6f2ea;
     overflow-x: clip;
   }
 }
@@ -42,7 +42,52 @@
   transform-style: preserve-3d;
 }
 
+@keyframes marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-marquee-left {
+  animation: marquee-left 38s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-right {
+  animation: marquee-right 42s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-slow {
+  animation: marquee-left 28s linear infinite;
+  will-change: transform;
+}
+
+.marquee-pause-zone:hover .animate-marquee-left,
+.marquee-pause-zone:hover .animate-marquee-right,
+.marquee-pause-zone:hover .animate-marquee-slow {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .animate-marquee-left,
+  .animate-marquee-right,
+  .animate-marquee-slow {
+    animation: none;
+  }
+
   *,
   *::before,
   *::after {

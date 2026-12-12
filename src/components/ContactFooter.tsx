@@ -76,7 +76,7 @@ export default function ContactFooter() {
     <footer
       id="contact"
       ref={footerRef}
-      className="relative z-30 -mt-8 rounded-t-[2rem] bg-[linear-gradient(180deg,#4A0C13_0%,#1D0508_55%,#0F0204_100%)] pt-24 pb-12 text-[#F6F2EA] sm:rounded-t-[2.75rem] lg:pt-28"
+      className="relative z-30 -mt-8 rounded-t-[2rem] border-t border-[#F6F2EA]/12 bg-[linear-gradient(180deg,#4A0C13_0%,#1D0508_55%,#0F0204_100%)] pt-24 pb-12 text-[#F6F2EA] sm:rounded-t-[2.75rem] lg:pt-28"
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <div className="grid grid-cols-1 gap-14 border-b border-[#F6F2EA]/15 pb-16 lg:grid-cols-12 lg:items-start">

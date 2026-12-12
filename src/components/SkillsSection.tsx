@@ -120,16 +120,16 @@ export default function SkillsSection({ onSelectProject }: SkillsSectionProps) {
     <section
       id="skills"
       ref={sectionRef}
-      className="relative z-30 -mt-8 rounded-t-[2rem] bg-[#F6F2EA] pt-20 pb-24 text-[#171412] sm:rounded-t-[2.75rem] lg:pt-28 lg:pb-28"
+      className="relative z-30 -mt-8 rounded-t-[2rem] border-t border-[#F6F2EA]/12 bg-[linear-gradient(180deg,#2F0910_0%,#21060B_100%)] pt-20 pb-24 text-[#F6F2EA] sm:rounded-t-[2.75rem] lg:pt-28 lg:pb-28"
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         {/* Header + Interactive Grouping Tabs */}
-        <div className="flex flex-col gap-6 border-b border-zinc-300 pb-8 md:flex-row md:items-end md:justify-between">
+        <div className="flex flex-col gap-6 border-b border-[#F6F2EA]/15 pb-8 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="font-mono-tabular text-xs font-medium uppercase tracking-[0.2em] text-[#8B1E24]">
+            <p className="font-mono-tabular text-xs font-medium uppercase tracking-[0.2em] text-[#E7C6B5]">
               04 · Technical Stack
             </p>
-            <h2 className="mt-2 font-editorial text-5xl font-semibold uppercase tracking-tight text-[#171412] sm:text-7xl">
+            <h2 className="mt-2 font-editorial text-5xl font-semibold uppercase tracking-tight text-[#F6F2EA] sm:text-7xl">
               Core Technologies
             </h2>
           </div>
@@ -137,7 +137,7 @@ export default function SkillsSection({ onSelectProject }: SkillsSectionProps) {
           <div
             role="tablist"
             aria-label="Filter skills by domain"
-            className="flex flex-wrap items-center gap-1 rounded-full border border-zinc-300 bg-white/75 p-1"
+            className="flex flex-wrap items-center gap-1 rounded-full border border-[#F6F2EA]/20 bg-[#170407] p-1"
           >
             {GROUPS.map((item) => {
               const isActive = group === item;
@@ -150,8 +150,8 @@ export default function SkillsSection({ onSelectProject }: SkillsSectionProps) {
                   onClick={() => setGroup(item)}
                   className={`min-h-[36px] rounded-full px-4 py-1.5 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors ${
                     isActive
-                      ? 'bg-[#8B1E24] text-[#F6F2EA]'
-                      : 'text-zinc-600 hover:text-[#171412]'
+                      ? 'bg-[#E63946] text-white'
+                      : 'text-[#D6CEC5] hover:text-[#F6F2EA]'
                   }`}
                 >
                   {item}
@@ -173,23 +173,19 @@ export default function SkillsSection({ onSelectProject }: SkillsSectionProps) {
                   onClick={() => setActiveSkill(skill)}
                   className={`skill-tile group relative flex flex-col justify-between rounded-2xl border p-6 text-left transition-all duration-200 hover:-translate-y-1 ${
                     isSelected
-                      ? 'border-[#8B1E24] bg-[#160406] text-[#F6F2EA] shadow-[0_20px_50px_rgba(139,30,36,0.2)]'
-                      : 'border-zinc-300 bg-white/80 text-[#171412] hover:border-[#8B1E24]/60 hover:bg-white'
+                      ? 'border-[#E63946] bg-[#58101A] text-[#F6F2EA] shadow-[0_20px_50px_rgba(230,57,70,0.22)]'
+                      : 'border-[#F6F2EA]/15 bg-[#180407]/80 text-[#F6F2EA] hover:border-[#E7C6B5]/50 hover:bg-[#24070C]'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-3">
                     <span
                       className={`transition-transform duration-200 group-hover:scale-110 ${
-                        isSelected ? 'text-[#E7C6B5]' : 'text-[#8B1E24]'
+                        isSelected ? 'text-[#F6F2EA]' : 'text-[#E7C6B5]'
                       }`}
                     >
                       <SkillEmblem id={skill.id} />
                     </span>
-                    <span
-                      className={`text-[10px] font-semibold uppercase tracking-[0.14em] ${
-                        isSelected ? 'text-[#C7B9AE]' : 'text-zinc-500'
-                      }`}
-                    >
+                    <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#D6CEC5]">
                       {skill.category}
                     </span>
                   </div>
@@ -198,11 +194,7 @@ export default function SkillsSection({ onSelectProject }: SkillsSectionProps) {
                     <h3 className="font-editorial text-2xl font-semibold tracking-tight">
                       {skill.name}
                     </h3>
-                    <p
-                      className={`mt-1 text-xs ${
-                        isSelected ? 'text-[#D6CEC5]' : 'text-zinc-600'
-                      }`}
-                    >
+                    <p className="mt-1 text-xs text-[#C7B9AE]">
                       {skill.projectIds.length > 0
                         ? `Featured in ${skill.projectIds.length} ${
                             skill.projectIds.length === 1 ? 'project' : 'projects'
@@ -216,19 +208,19 @@ export default function SkillsSection({ onSelectProject }: SkillsSectionProps) {
           </div>
 
           {/* Interactive Selected Skill Context Card */}
-          <aside className="rounded-2xl border border-zinc-300 bg-white p-7 shadow-sm lg:col-span-4 lg:sticky lg:top-24">
-            <p className="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8B1E24]">
+          <aside className="rounded-2xl border border-[#F6F2EA]/18 bg-[#180407] p-7 shadow-xl lg:col-span-4 lg:sticky lg:top-24">
+            <p className="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.18em] text-[#E7C6B5]">
               {activeSkill.category}
             </p>
-            <h3 className="mt-2 font-editorial text-4xl font-semibold text-[#171412]">
+            <h3 className="mt-2 font-editorial text-4xl font-semibold text-[#F6F2EA]">
               {activeSkill.name}
             </h3>
-            <p className="mt-3 text-sm leading-relaxed text-zinc-700">
+            <p className="mt-3 text-sm leading-relaxed text-[#D6CEC5]">
               {activeSkill.summary}
             </p>
 
-            <div className="mt-6 border-t border-zinc-200 pt-5">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-zinc-500">
+            <div className="mt-6 border-t border-[#F6F2EA]/12 pt-5">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#C7B9AE]">
                 Projects Using {activeSkill.name}
               </p>
 
@@ -239,21 +231,21 @@ export default function SkillsSection({ onSelectProject }: SkillsSectionProps) {
                       <button
                         type="button"
                         onClick={() => onSelectProject(proj)}
-                        className="flex w-full items-center justify-between rounded-lg border border-zinc-200 px-3.5 py-2.5 text-left text-xs font-semibold text-[#171412] transition-colors hover:border-[#8B1E24] hover:text-[#8B1E24]"
+                        className="flex w-full items-center justify-between rounded-lg border border-[#F6F2EA]/15 bg-[#23060B]/60 px-3.5 py-2.5 text-left text-xs font-semibold text-[#F6F2EA] transition-colors hover:border-[#E63946] hover:bg-[#3A0A12]"
                       >
                         <span>
-                          <span className="font-mono-tabular mr-2 text-[#8B1E24]">
+                          <span className="font-mono-tabular mr-2 text-[#E7C6B5]">
                             {proj.index}
                           </span>
                           {proj.title}
                         </span>
-                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                        <ArrowUpRight className="h-3.5 w-3.5 text-[#E7C6B5]" aria-hidden="true" />
                       </button>
                     </li>
                   ))}
                 </ul>
               ) : (
-                <p className="mt-3 text-xs text-zinc-600">
+                <p className="mt-3 text-xs text-[#C7B9AE]">
                   Available across full-stack architecture and backend workflows.
                 </p>
               )}

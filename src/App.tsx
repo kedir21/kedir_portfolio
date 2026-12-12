@@ -32,6 +32,7 @@ export default function App() {
         <ProjectModal
           project={selectedProject}
           onClose={() => setSelectedProject(null)}
+          onSelectProject={setSelectedProject}
         />
       </div>
     </MotionConfig>

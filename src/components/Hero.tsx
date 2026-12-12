@@ -65,7 +65,6 @@ export default function Hero(_props: HeroProps) {
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
 
-      // Animate orbital stroke paths drawing in
       [backArcRef.current, frontArcRef.current].forEach((pathEl) => {
         if (!pathEl) return;
         const length = pathEl.getTotalLength();
@@ -150,7 +149,6 @@ export default function Hero(_props: HeroProps) {
         '-=0.45'
       );
 
-      // Cohesive scroll-linked depth separation into Act II
       const scrollTriggerConfig = {
         trigger: sectionRef.current,
         start: 'top top',
@@ -182,15 +180,15 @@ export default function Hero(_props: HeroProps) {
     <section
       id="hero"
       ref={sectionRef}
-      className="relative overflow-x-clip bg-[#0C0C0E] text-[#F5F1E8]"
+      className="relative overflow-x-clip bg-[radial-gradient(ellipse_66%_62%_at_50%_40%,#6E141E_0%,#3D0A11_46%,#160406_100%)] text-[#F6F2EA]"
     >
-      {/* Subtle studio key-light & deep matte vignette */}
+      {/* Subtle burgundy studio key-light rim */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_56%_58%_at_50%_38%,rgba(245,241,232,0.08)_0%,rgba(255,77,28,0.035)_38%,rgba(12,12,14,0.92)_76%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_50%_52%_at_50%_38%,rgba(243,215,199,0.12)_0%,rgba(166,28,43,0.16)_38%,rgba(22,4,6,0)_74%)]"
       />
 
-      {/* Unified subtle editorial film grain overlay */}
+      {/* Unified editorial film grain overlay */}
       <svg
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.045] mix-blend-screen"
@@ -211,19 +209,17 @@ export default function Hero(_props: HeroProps) {
         ref={stageRef}
         className="relative mx-auto flex min-h-[calc(100vh-4rem)] max-w-5xl flex-col justify-between px-4 pt-4 pb-10 sm:px-8 lg:pt-6"
       >
-        {/* Center Composition: SVG Curved Hello + Sweeping Orbit Arc + Monochrome Portrait + Flanking Callouts */}
         <div className="relative mx-auto w-full max-w-[820px] pt-2">
           {/* Desktop Flanking Interactive Capability Callouts */}
           {CALLOUTS.map((item) => (
             <a
               key={item.label}
               href={item.href}
-              className={`hero-callout group absolute z-30 hidden md:inline-flex items-center rounded-xl border border-[#FF4D1C]/50 bg-[#121215]/88 px-4 py-2 text-center text-xs font-medium leading-tight text-[#F5F1E8] backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#FF4D1C] hover:bg-[#1B1210] ${item.desktopPos}`}
+              className={`hero-callout group absolute z-30 hidden md:inline-flex items-center rounded-xl border border-[#E63946]/55 bg-[#20060A]/88 px-4 py-2 text-center text-xs font-medium leading-tight text-[#F6F2EA] backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#F3D7C7] hover:bg-[#32090F] ${item.desktopPos}`}
             >
-              {/* Vermilion corner pointer accent inspired by reference */}
               <span
                 aria-hidden="true"
-                className="absolute -bottom-1 -left-1 h-2.5 w-2.5 rounded-tr-sm rounded-bl-md bg-[#FF4D1C] transition-transform duration-200 group-hover:scale-125"
+                className="absolute -bottom-1 -left-1 h-2.5 w-2.5 rounded-tr-sm rounded-bl-md bg-[#E63946] transition-transform duration-200 group-hover:scale-125"
               />
               <span className="whitespace-pre-line">{item.label}</span>
             </a>
@@ -237,25 +233,24 @@ export default function Hero(_props: HeroProps) {
             className="mx-auto block h-auto w-full max-w-[740px]"
           >
             <defs>
-              {/* High-contrast monochrome silver-gelatin darkroom filter */}
+              {/* High-contrast monochrome silver-gelatin darkroom filter with subtle warm burgundy shadow tone */}
               <filter id="silverGelatinBW" colorInterpolationFilters="sRGB">
                 <feColorMatrix
                   type="matrix"
                   values="
-                    0.299 0.587 0.114 0 0
-                    0.299 0.587 0.114 0 0
-                    0.299 0.587 0.114 0 0
-                    0     0     0     1 0
+                    0.31 0.59 0.12 0 0.015
+                    0.29 0.57 0.11 0 0.002
+                    0.29 0.56 0.11 0 0.004
+                    0    0    0    1 0
                   "
                 />
                 <feComponentTransfer>
-                  <feFuncR type="linear" slope="1.26" intercept="-0.09" />
-                  <feFuncG type="linear" slope="1.26" intercept="-0.09" />
-                  <feFuncB type="linear" slope="1.26" intercept="-0.09" />
+                  <feFuncR type="linear" slope="1.25" intercept="-0.08" />
+                  <feFuncG type="linear" slope="1.25" intercept="-0.09" />
+                  <feFuncB type="linear" slope="1.25" intercept="-0.09" />
                 </feComponentTransfer>
               </filter>
 
-              {/* Soft anatomical contour feathering + bottom fade */}
               <linearGradient
                 id="refPortraitFade"
                 x1="0"
@@ -265,8 +260,8 @@ export default function Hero(_props: HeroProps) {
                 gradientUnits="userSpaceOnUse"
               >
                 <stop offset="0%" stopColor="white" stopOpacity="1" />
-                <stop offset="68%" stopColor="white" stopOpacity="1" />
-                <stop offset="90%" stopColor="white" stopOpacity="0.4" />
+                <stop offset="66%" stopColor="white" stopOpacity="1" />
+                <stop offset="89%" stopColor="white" stopOpacity="0.4" />
                 <stop offset="100%" stopColor="white" stopOpacity="0" />
               </linearGradient>
 
@@ -284,29 +279,26 @@ export default function Hero(_props: HeroProps) {
               >
                 <rect x="140" y="105" width="620" height="730" fill="black" />
                 <g filter="url(#refFeather)" fill="url(#refPortraitFade)">
-                  {/* Head & Cap */}
                   <ellipse cx="452" cy="272" rx="116" ry="152" />
-                  {/* Shoulders & Crossed-presence Torso */}
                   <path d="M 218 835 L 236 530 C 254 426, 336 382, 452 378 C 568 382, 650 426, 668 530 L 686 835 Z" />
                 </g>
               </mask>
 
-              {/* Subtle chiaroscuro studio edge shading */}
+              {/* Deep burgundy chiaroscuro edge shading */}
               <radialGradient id="refStudioChiaroscuro" cx="48%" cy="36%" r="52%">
-                <stop offset="50%" stopColor="#0C0C0E" stopOpacity="0" />
-                <stop offset="100%" stopColor="#0C0C0E" stopOpacity="0.72" />
+                <stop offset="48%" stopColor="#160406" stopOpacity="0" />
+                <stop offset="100%" stopColor="#160406" stopOpacity="0.76" />
               </radialGradient>
 
-              {/* Curved Arch Path for "Hello" above head */}
               <path id="helloArchPath" d="M 280 185 A 185 130 0 0 1 620 185" />
             </defs>
 
-            {/* Layer 1: Upper-Right White Orbit Arc (sweeps behind shoulder) */}
+            {/* Layer 1: Upper-Right Warm Ivory Orbit Arc */}
             <path
               ref={backArcRef}
               d="M 594 148 C 696 225, 704 375, 578 485"
               fill="none"
-              stroke="#F5F1E8"
+              stroke="#F6F2EA"
               strokeWidth="4"
               strokeLinecap="round"
               opacity="0.92"
@@ -331,7 +323,7 @@ export default function Hero(_props: HeroProps) {
                   />
                 </g>
               ) : (
-                <rect x="200" y="140" width="500" height="680" fill="#1A1A1E" />
+                <rect x="200" y="140" width="500" height="680" fill="#2A080C" />
               )}
               <rect
                 x="140"
@@ -345,7 +337,7 @@ export default function Hero(_props: HeroProps) {
             {/* Layer 3: Curved "Hello" Display Type */}
             <text
               ref={helloTextRef}
-              fill="#F5F1E8"
+              fill="#F6F2EA"
               fontSize="82"
               fontWeight="800"
               letterSpacing="2"
@@ -361,7 +353,7 @@ export default function Hero(_props: HeroProps) {
               ref={frontArcRef}
               d="M 236 518 C 175 590, 175 695, 224 756 M 208 750 L 226 758 L 230 738"
               fill="none"
-              stroke="#F5F1E8"
+              stroke="#F6F2EA"
               strokeWidth="4"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -376,45 +368,44 @@ export default function Hero(_props: HeroProps) {
           >
             <h1 className="leading-[0.84] tracking-tight select-none">
               <span className="block overflow-hidden">
-                <span className="hero-name-word block font-sans text-[clamp(3.2rem,8.5vw,5.4rem)] font-extrabold text-[#F5F1E8] drop-shadow-[0_12px_28px_rgba(0,0,0,0.85)]">
+                <span className="hero-name-word block font-sans text-[clamp(3.2rem,8.5vw,5.4rem)] font-extrabold text-[#F6F2EA] drop-shadow-[0_12px_28px_rgba(22,4,6,0.85)]">
                   I&apos;m
                 </span>
               </span>
               <span className="block overflow-hidden">
-                <span className="hero-name-word block font-sans text-[clamp(4.1rem,11.5vw,7.4rem)] font-extrabold text-[#FF4D1C] drop-shadow-[0_14px_34px_rgba(0,0,0,0.85)]">
+                <span className="hero-name-word block font-sans text-[clamp(4.1rem,11.5vw,7.4rem)] font-extrabold text-[#E63946] drop-shadow-[0_14px_34px_rgba(22,4,6,0.85)]">
                   {PROFILE.firstName}
                 </span>
               </span>
             </h1>
 
-            {/* Bottom-Right Editorial Prompt + Arrow (matching reference) */}
             <div className="hero-action-footer flex flex-col items-start gap-4 pb-2 md:items-end md:text-right">
               <a
                 href="#projects"
-                className="group inline-flex items-center gap-3 text-base font-medium leading-snug text-[#F5F1E8] transition-colors hover:text-[#FF4D1C] sm:text-lg"
+                className="group inline-flex items-center gap-3 text-base font-medium leading-snug text-[#F6F2EA] transition-colors hover:text-[#F3D7C7] sm:text-lg"
               >
                 <span>
                   Let&apos;s build your
                   <br className="hidden sm:inline" /> digital future
                 </span>
                 <ArrowRight
-                  className="h-5 w-5 text-[#FF4D1C] transition-transform duration-200 group-hover:translate-x-1.5"
+                  className="h-5 w-5 text-[#E63946] transition-transform duration-200 group-hover:translate-x-1.5"
                   aria-hidden="true"
                 />
               </a>
 
-              <div className="flex flex-wrap items-center gap-4 text-xs text-zinc-400">
+              <div className="flex flex-wrap items-center gap-4 text-xs text-[#D6CEC5]">
                 <a
                   href={PROFILE.cvUrl}
                   download="Kedir_Nasir_CV.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-semibold uppercase tracking-wider text-[#F5F1E8] transition-colors hover:text-[#FF4D1C]"
+                  className="inline-flex items-center gap-1 font-semibold uppercase tracking-wider text-[#F6F2EA] transition-colors hover:text-[#E63946]"
                 >
                   <span>Download CV</span>
-                  <ArrowUpRight className="h-3.5 w-3.5 text-[#FF4D1C]" aria-hidden="true" />
+                  <ArrowUpRight className="h-3.5 w-3.5 text-[#E63946]" aria-hidden="true" />
                 </a>
-                <span aria-hidden="true" className="text-zinc-700">
+                <span aria-hidden="true" className="text-[#F6F2EA]/25">
                   ·
                 </span>
                 <a
@@ -422,7 +413,7 @@ export default function Hero(_props: HeroProps) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="GitHub"
-                  className="transition-colors hover:text-[#F5F1E8]"
+                  className="transition-colors hover:text-white"
                 >
                   <Github className="h-4 w-4" />
                 </a>
@@ -431,7 +422,7 @@ export default function Hero(_props: HeroProps) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LinkedIn"
-                  className="transition-colors hover:text-[#F5F1E8]"
+                  className="transition-colors hover:text-white"
                 >
                   <Linkedin className="h-4 w-4" />
                 </a>
@@ -440,14 +431,14 @@ export default function Hero(_props: HeroProps) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Telegram"
-                  className="transition-colors hover:text-[#F5F1E8]"
+                  className="transition-colors hover:text-white"
                 >
                   <Send className="h-4 w-4" />
                 </a>
                 <a
                   href={`mailto:${PROFILE.email}`}
                   aria-label="Email"
-                  className="transition-colors hover:text-[#F5F1E8]"
+                  className="transition-colors hover:text-white"
                 >
                   <Mail className="h-4 w-4" />
                 </a>
@@ -455,17 +446,17 @@ export default function Hero(_props: HeroProps) {
             </div>
           </div>
 
-          {/* Mobile Responsive Callout Grid (visible on < md so nothing collides) */}
+          {/* Mobile Responsive Callout Grid */}
           <div className="mt-8 grid grid-cols-2 gap-2.5 md:hidden">
             {CALLOUTS.slice(0, 4).map((item) => (
               <a
                 key={item.label}
                 href={item.href}
-                className="relative flex items-center justify-center rounded-xl border border-[#FF4D1C]/45 bg-[#121215]/90 px-3 py-2.5 text-center text-xs font-medium text-[#F5F1E8]"
+                className="relative flex items-center justify-center rounded-xl border border-[#E63946]/50 bg-[#20060A]/90 px-3 py-2.5 text-center text-xs font-medium text-[#F6F2EA]"
               >
                 <span
                   aria-hidden="true"
-                  className="absolute -bottom-0.5 -left-0.5 h-2 w-2 rounded-tr-sm rounded-bl-md bg-[#FF4D1C]"
+                  className="absolute -bottom-0.5 -left-0.5 h-2 w-2 rounded-tr-sm rounded-bl-md bg-[#E63946]"
                 />
                 <span>{item.label.replace('\n', ' ')}</span>
               </a>
@@ -474,19 +465,19 @@ export default function Hero(_props: HeroProps) {
         </div>
       </div>
 
-      {/* Smooth Sheet Transition into Act II (The Digital Architecture) */}
-      <div className="relative z-20 rounded-t-[2rem] bg-[#F6F2EA] px-6 py-7 text-[#171412] sm:rounded-t-[2.75rem] lg:px-10">
+      {/* Smooth Burgundy Sheet Transition into Act II */}
+      <div className="relative z-20 rounded-t-[2rem] border-t border-[#F6F2EA]/12 bg-[#23060B] px-6 py-7 text-[#F6F2EA] sm:rounded-t-[2.75rem] lg:px-10">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4">
           <p className="font-editorial text-2xl font-semibold tracking-tight sm:text-3xl">
-            <span className="italic text-[#FF4D1C]">The Architecture</span>
-            <span className="mx-3 text-zinc-400" aria-hidden="true">
+            <span className="italic text-[#F3D7C7]">The Architecture</span>
+            <span className="mx-3 text-[#F6F2EA]/30" aria-hidden="true">
               —
             </span>
             <span>Scroll to explore the craft.</span>
           </p>
           <a
             href="#story"
-            className="text-xs font-semibold uppercase tracking-[0.16em] text-[#171412] transition-colors hover:text-[#FF4D1C]"
+            className="text-xs font-semibold uppercase tracking-[0.16em] text-[#E7C6B5] transition-colors hover:text-white"
           >
             Continue Story ↓
           </a>

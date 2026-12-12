@@ -34,7 +34,6 @@ export default function ScrollStorySection({
         },
       });
 
-      // Phase 1: Expand & orbit floating 3D browser cards + code fragments + callouts
       tl.fromTo(
         '.story-card-1',
         { x: -30, y: 30, rotateY: 16, rotateZ: -6, scale: 0.92 },
@@ -72,18 +71,8 @@ export default function ScrollStorySection({
           0.08
         )
         .to('.story-spine', { scaleY: 1.12, duration: 0.45 }, 0)
-
-        // Phase 2: Converge orbiting layers into unified flagship composition
-        .to(
-          '.story-callout',
-          { opacity: 0, y: -12, duration: 0.25 },
-          0.52
-        )
-        .to(
-          '.story-intro-header',
-          { opacity: 0, y: -16, duration: 0.25 },
-          0.52
-        )
+        .to('.story-callout', { opacity: 0, y: -12, duration: 0.25 }, 0.52)
+        .to('.story-intro-header', { opacity: 0, y: -16, duration: 0.25 }, 0.52)
         .to(
           '.story-card-1',
           { x: -115, y: 38, rotateY: 6, rotateZ: -2, scale: 0.94, duration: 0.42 },
@@ -109,8 +98,6 @@ export default function ScrollStorySection({
           { y: 92, scale: 0.96, opacity: 0.95, duration: 0.42 },
           0.56
         )
-
-        // Phase 3: Reveal unified finale headline above converged composition
         .fromTo(
           '.story-converge-header',
           { opacity: 0, y: 24 },
@@ -128,26 +115,26 @@ export default function ScrollStorySection({
     <section
       id="story"
       ref={containerRef}
-      className="relative bg-[#F6F2EA] text-[#171412]"
+      className="relative bg-[linear-gradient(180deg,#23060B_0%,#390910_52%,#1B0508_100%)] text-[#F6F2EA]"
     >
       <div
         ref={stageRef}
         className="relative mx-auto flex min-h-screen max-w-7xl flex-col justify-between px-6 py-12 lg:px-10 lg:py-14"
       >
         {/* Top Stage Bar */}
-        <div className="relative z-20 flex flex-wrap items-center justify-between gap-4 border-b border-zinc-300/80 pb-5">
+        <div className="relative z-20 flex flex-wrap items-center justify-between gap-4 border-b border-[#F6F2EA]/15 pb-5">
           <div>
-            <p className="font-mono-tabular text-[11px] font-medium uppercase tracking-[0.18em] text-[#8B1E24]">
+            <p className="font-mono-tabular text-[11px] font-medium uppercase tracking-[0.18em] text-[#E7C6B5]">
               02 · Interactive Architecture
             </p>
-            <h2 className="mt-1 font-editorial text-3xl font-semibold tracking-tight text-[#171412] sm:text-4xl">
+            <h2 className="mt-1 font-editorial text-3xl font-semibold tracking-tight text-[#F6F2EA] sm:text-4xl">
               The Engineering Craft
             </h2>
           </div>
 
           <a
             href="#projects"
-            className="inline-flex items-center gap-2 rounded-full border border-zinc-400 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#171412] transition-colors hover:border-[#8B1E24] hover:bg-[#8B1E24] hover:text-[#F6F2EA]"
+            className="inline-flex items-center gap-2 rounded-full border border-[#F6F2EA]/30 bg-[#160406]/50 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#F6F2EA] transition-colors hover:border-[#E63946] hover:bg-[#9E1B28]"
           >
             <span>Skip to Projects</span>
             <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
@@ -156,30 +143,26 @@ export default function ScrollStorySection({
 
         {/* Center 3D Choreography Stage */}
         <div className="perspective-1200 relative my-auto flex flex-1 flex-col items-center justify-center py-10 lg:min-h-[600px]">
-          {/* Phase 1 Heading */}
           <div className="story-intro-header mb-6 text-center lg:absolute lg:top-6 lg:inset-x-0 lg:mb-0">
-            <p className="font-editorial text-2xl italic text-[#8B1E24] sm:text-3xl">
+            <p className="font-editorial text-2xl italic text-[#F3D7C7] sm:text-3xl">
               Layered in precision — React, Next.js, Node.js &amp; Databases
             </p>
           </div>
 
-          {/* Phase 3 Converged Finale Heading */}
           <div className="story-converge-header pointer-events-none hidden text-center lg:block lg:absolute lg:top-4 lg:inset-x-0 lg:z-30 lg:opacity-0">
-            <p className="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.2em] text-[#8B1E24]">
+            <p className="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.2em] text-[#E7C6B5]">
               03 · Unified System
             </p>
-            <h3 className="mt-1 font-editorial text-4xl font-semibold uppercase tracking-tight text-[#171412] sm:text-5xl">
+            <h3 className="mt-1 font-editorial text-4xl font-semibold uppercase tracking-tight text-[#F6F2EA] sm:text-5xl">
               Engineered To Perform.
             </h3>
           </div>
 
-          {/* Central Vertical Architectural Axis */}
           <div
             aria-hidden="true"
-            className="story-spine pointer-events-none hidden h-[440px] w-px bg-gradient-to-b from-transparent via-[#8B1E24]/45 to-transparent lg:block"
+            className="story-spine pointer-events-none hidden h-[440px] w-px bg-gradient-to-b from-transparent via-[#E7C6B5]/45 to-transparent lg:block"
           />
 
-          {/* Orbital / Converging 3D Browser Mockups (Desktop absolute choreography, Mobile clean 2-col grid) */}
           <div className="grid w-full grid-cols-1 gap-4 sm:grid-cols-2 lg:pointer-events-none lg:absolute lg:inset-0 lg:flex lg:items-center lg:justify-center">
             {showcaseProjects.map((project, idx) => {
               const cardClass = `story-card-${idx + 1}`;
@@ -188,17 +171,16 @@ export default function ScrollStorySection({
                   key={project.id}
                   type="button"
                   onClick={() => onSelectProject(project)}
-                  className={`${cardClass} pointer-events-auto group preserve-3d relative overflow-hidden rounded-xl border border-zinc-300 bg-white p-2 text-left shadow-[0_24px_60px_rgba(23,20,18,0.14)] transition-shadow duration-200 hover:border-[#8B1E24] hover:shadow-[0_28px_70px_rgba(139,30,36,0.2)] lg:absolute lg:w-[270px] focus-visible:outline-2 focus-visible:outline-[#8B1E24]`}
+                  className={`${cardClass} pointer-events-auto group preserve-3d relative overflow-hidden rounded-xl border border-[#F6F2EA]/20 bg-[#180407] p-2 text-left shadow-[0_24px_60px_rgba(0,0,0,0.45)] transition-shadow duration-200 hover:border-[#E63946] hover:shadow-[0_28px_70px_rgba(230,57,70,0.22)] lg:absolute lg:w-[270px] focus-visible:outline-2 focus-visible:outline-[#E7C6B5]`}
                 >
-                  {/* Mini Browser Chrome */}
-                  <div className="flex items-center gap-1.5 border-b border-zinc-200 px-2 pb-1.5">
-                    <span className="h-1.5 w-1.5 rounded-full bg-zinc-400" />
-                    <span className="h-1.5 w-1.5 rounded-full bg-zinc-300" />
-                    <span className="font-mono-tabular ml-auto text-[9px] text-zinc-500">
+                  <div className="flex items-center gap-1.5 border-b border-[#F6F2EA]/10 px-2 pb-1.5">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#E63946]" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#F6F2EA]/30" />
+                    <span className="font-mono-tabular ml-auto text-[9px] text-[#D6CEC5]">
                       {project.index} · {project.category}
                     </span>
                   </div>
-                  <div className="mt-1.5 aspect-[16/10] overflow-hidden rounded-lg bg-zinc-100">
+                  <div className="mt-1.5 aspect-[16/10] overflow-hidden rounded-lg bg-[#2B080D]">
                     <img
                       src={project.cover}
                       alt={`${project.title} preview`}
@@ -208,10 +190,10 @@ export default function ScrollStorySection({
                     />
                   </div>
                   <div className="mt-2 flex items-center justify-between px-1">
-                    <p className="truncate font-editorial text-base font-semibold text-[#171412]">
+                    <p className="truncate font-editorial text-base font-semibold text-[#F6F2EA]">
                       {project.title}
                     </p>
-                    <span className="text-[10px] font-semibold uppercase tracking-wider text-[#8B1E24]">
+                    <span className="text-[10px] font-semibold uppercase tracking-wider text-[#E7C6B5]">
                       Open →
                     </span>
                   </div>
@@ -219,18 +201,17 @@ export default function ScrollStorySection({
               );
             })}
 
-            {/* Central Floating Code / Architecture Core */}
-            <div className="story-code-float pointer-events-auto col-span-1 sm:col-span-2 rounded-xl border border-[#171412]/15 bg-[#171412] p-4 text-[#F6F2EA] shadow-2xl lg:relative lg:z-20 lg:w-[250px]">
-              <div className="flex items-center justify-between border-b border-white/10 pb-2">
+            <div className="story-code-float pointer-events-auto col-span-1 sm:col-span-2 rounded-xl border border-[#F6F2EA]/25 bg-[#120305] p-4 text-[#F6F2EA] shadow-2xl lg:relative lg:z-20 lg:w-[250px]">
+              <div className="flex items-center justify-between border-b border-[#F6F2EA]/12 pb-2">
                 <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-widest text-[#E7C6B5]">
                   <Code2 className="h-3.5 w-3.5" aria-hidden="true" />
                   Core Stack
                 </span>
-                <span className="font-mono-tabular text-[10px] text-zinc-400">
+                <span className="font-mono-tabular text-[10px] text-[#C7B9AE]">
                   Full-Stack
                 </span>
               </div>
-              <pre className="mt-2.5 font-mono-tabular text-[11px] leading-relaxed text-zinc-200">
+              <pre className="mt-2.5 font-mono-tabular text-[11px] leading-relaxed text-[#F6F2EA]/90">
 {`export async function build() {
   ui: ['React', 'Next.js'],
   api: ['Node.js', 'REST'],
@@ -240,65 +221,61 @@ export default function ScrollStorySection({
             </div>
           </div>
 
-          {/* Editorial Callout Annotations (Desktop, matching video 00:03–00:04) */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none hidden lg:block"
-          >
+          {/* Editorial Callout Annotations */}
+          <div aria-hidden="true" className="pointer-events-none hidden lg:block">
             <div className="story-callout absolute top-24 left-6 flex items-center gap-3">
               <div className="text-right">
-                <p className="font-editorial text-lg italic text-[#171412]">
+                <p className="font-editorial text-lg italic text-[#F6F2EA]">
                   Component Architecture
                 </p>
-                <p className="text-[11px] text-zinc-600">React · Next.js · Tailwind</p>
+                <p className="text-[11px] text-[#D6CEC5]">React · Next.js · Tailwind</p>
               </div>
-              <span className="h-px w-14 bg-[#8B1E24]/50" />
-              <Globe className="h-4 w-4 text-[#8B1E24]" />
+              <span className="h-px w-14 bg-[#E7C6B5]/45" />
+              <Globe className="h-4 w-4 text-[#E7C6B5]" />
             </div>
 
             <div className="story-callout absolute top-28 right-6 flex items-center gap-3">
-              <Cpu className="h-4 w-4 text-[#8B1E24]" />
-              <span className="h-px w-14 bg-[#8B1E24]/50" />
+              <Cpu className="h-4 w-4 text-[#E7C6B5]" />
+              <span className="h-px w-14 bg-[#E7C6B5]/45" />
               <div>
-                <p className="font-editorial text-lg italic text-[#171412]">
+                <p className="font-editorial text-lg italic text-[#F6F2EA]">
                   Intelligent APIs
                 </p>
-                <p className="text-[11px] text-zinc-600">OpenAI · Stripe · TMDB</p>
+                <p className="text-[11px] text-[#D6CEC5]">OpenAI · Stripe · TMDB</p>
               </div>
             </div>
 
             <div className="story-callout absolute bottom-20 left-6 flex items-center gap-3">
               <div className="text-right">
-                <p className="font-editorial text-lg italic text-[#171412]">
+                <p className="font-editorial text-lg italic text-[#F6F2EA]">
                   Relational &amp; Cloud Data
                 </p>
-                <p className="text-[11px] text-zinc-600">MySQL · MongoDB · Supabase</p>
+                <p className="text-[11px] text-[#D6CEC5]">MySQL · MongoDB · Supabase</p>
               </div>
-              <span className="h-px w-14 bg-[#8B1E24]/50" />
-              <Database className="h-4 w-4 text-[#8B1E24]" />
+              <span className="h-px w-14 bg-[#E7C6B5]/45" />
+              <Database className="h-4 w-4 text-[#E7C6B5]" />
             </div>
 
             <div className="story-callout absolute right-6 bottom-24 flex items-center gap-3">
-              <Code2 className="h-4 w-4 text-[#8B1E24]" />
-              <span className="h-px w-14 bg-[#8B1E24]/50" />
+              <Code2 className="h-4 w-4 text-[#E7C6B5]" />
+              <span className="h-px w-14 bg-[#E7C6B5]/45" />
               <div>
-                <p className="font-editorial text-lg italic text-[#171412]">
+                <p className="font-editorial text-lg italic text-[#F6F2EA]">
                   Real-Time &amp; Routing
                 </p>
-                <p className="text-[11px] text-zinc-600">TypeScript · Node.js</p>
+                <p className="text-[11px] text-[#D6CEC5]">TypeScript · Node.js</p>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Bottom Transition Cue into Projects Gallery */}
-        <div className="relative z-20 flex flex-wrap items-center justify-between gap-4 border-t border-zinc-300/80 pt-5 text-xs">
-          <p className="text-zinc-600">
+        <div className="relative z-20 flex flex-wrap items-center justify-between gap-4 border-t border-[#F6F2EA]/15 pt-5 text-xs">
+          <p className="text-[#D6CEC5]">
             Click any interactive preview above to inspect implementation details.
           </p>
           <a
             href="#projects"
-            className="font-semibold uppercase tracking-[0.16em] text-[#8B1E24] transition-colors hover:text-[#171412]"
+            className="font-semibold uppercase tracking-[0.16em] text-[#E7C6B5] transition-colors hover:text-white"
           >
             Continue to Full Gallery ↓
           </a>

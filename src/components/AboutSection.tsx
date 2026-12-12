@@ -75,17 +75,17 @@ export default function AboutSection() {
     <section
       id="about"
       ref={sectionRef}
-      className="relative z-30 border-t border-zinc-300 bg-[#F6F2EA] py-20 text-[#171412] lg:py-28"
+      className="relative z-30 border-t border-[#F6F2EA]/12 bg-[#1A0408] py-20 text-[#F6F2EA] lg:py-28"
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
-          {/* Cropped Editorial Portrait Plate harmonized with warm parchment palette */}
+          {/* Cropped Editorial Portrait Plate framed in burgundy */}
           <div className="lg:col-span-5">
             <div
               ref={photoRef}
-              className="relative overflow-hidden rounded-t-[10rem] rounded-b-2xl border border-zinc-300 bg-white p-3 shadow-[0_26px_75px_rgba(23,20,18,0.12)]"
+              className="relative overflow-hidden rounded-t-[10rem] rounded-b-2xl border border-[#F6F2EA]/20 bg-[#2C080E] p-3 shadow-[0_26px_75px_rgba(0,0,0,0.45)]"
             >
-              <div className="relative aspect-[4/5] overflow-hidden rounded-t-[9.25rem] rounded-b-xl bg-[#19191C]">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-t-[9.25rem] rounded-b-xl bg-[#160406]">
                 {!imgFailed ? (
                   <img
                     ref={photoImgRef}
@@ -102,10 +102,9 @@ export default function AboutSection() {
                   </div>
                 )}
 
-                {/* Warm oxblood-tinted bottom editorial vignette */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#160406]/85 via-[#160406]/30 to-transparent"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#160406]/90 via-[#160406]/35 to-transparent"
                 />
 
                 <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-5 text-[#F6F2EA]">
@@ -127,53 +126,53 @@ export default function AboutSection() {
 
           {/* Personal Narrative Column */}
           <div className="lg:col-span-7">
-            <p className="about-reveal font-mono-tabular text-xs font-semibold uppercase tracking-[0.2em] text-[#8B1E24]">
+            <p className="about-reveal font-mono-tabular text-xs font-semibold uppercase tracking-[0.2em] text-[#E7C6B5]">
               05 · About Me
             </p>
 
-            <h2 className="about-reveal mt-3 font-editorial text-5xl font-semibold tracking-tight text-[#171412] sm:text-6xl [text-wrap:balance]">
+            <h2 className="about-reveal mt-3 font-editorial text-5xl font-semibold tracking-tight text-[#F6F2EA] sm:text-6xl [text-wrap:balance]">
               Crafting neat, fast code from Addis Ababa.
             </h2>
 
-            <div className="about-reveal mt-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-zinc-600">
-              <MapPin className="h-3.5 w-3.5 text-[#8B1E24]" aria-hidden="true" />
+            <div className="about-reveal mt-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#D6CEC5]">
+              <MapPin className="h-3.5 w-3.5 text-[#E63946]" aria-hidden="true" />
               <span>{PROFILE.location}</span>
               <span aria-hidden="true">·</span>
               <span>{PROFILE.availability}</span>
             </div>
 
-            <p className="about-reveal mt-6 max-w-2xl text-base leading-relaxed text-zinc-800 sm:text-lg">
+            <p className="about-reveal mt-6 max-w-2xl text-base leading-relaxed text-[#E4DCD3] sm:text-lg">
               {PROFILE.bio}
             </p>
 
-            <p className="about-reveal mt-4 max-w-2xl text-sm leading-relaxed text-zinc-600">
+            <p className="about-reveal mt-4 max-w-2xl text-sm leading-relaxed text-[#C7B9AE]">
               Across e-commerce storefronts, OpenAI summarization tools, real-time video
               conferencing, and full-stack community forums, my focus remains consistent:
               clean architecture, responsive interfaces, and reliable user experiences.
             </p>
 
-            <div className="about-reveal mt-8 grid grid-cols-3 gap-6 border-t border-b border-zinc-300 py-6">
+            <div className="about-reveal mt-8 grid grid-cols-3 gap-6 border-t border-b border-[#F6F2EA]/15 py-6">
               <div>
-                <p className="font-editorial text-4xl font-semibold text-[#8B1E24] tabular-nums">
+                <p className="font-editorial text-4xl font-semibold text-[#E63946] tabular-nums">
                   07
                 </p>
-                <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-zinc-700">
+                <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-[#D6CEC5]">
                   Deployed Apps
                 </p>
               </div>
               <div>
-                <p className="font-editorial text-4xl font-semibold text-[#8B1E24] tabular-nums">
+                <p className="font-editorial text-4xl font-semibold text-[#E63946] tabular-nums">
                   09
                 </p>
-                <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-zinc-700">
+                <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-[#D6CEC5]">
                   Core Technologies
                 </p>
               </div>
               <div>
-                <p className="font-editorial text-4xl font-semibold text-[#8B1E24]">
+                <p className="font-editorial text-4xl font-semibold text-[#E63946]">
                   React
                 </p>
-                <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-zinc-700">
+                <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-[#D6CEC5]">
                   &amp; Next.js Focus
                 </p>
               </div>
@@ -185,7 +184,7 @@ export default function AboutSection() {
                 download="Kedir_Nasir_CV.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[#8B1E24] px-7 py-3 text-xs font-bold uppercase tracking-[0.15em] text-[#F6F2EA] whitespace-nowrap shrink-0 transition-transform duration-150 hover:scale-[1.03]"
+                className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[#E63946] px-7 py-3 text-xs font-bold uppercase tracking-[0.15em] text-white whitespace-nowrap shrink-0 transition-transform duration-150 hover:scale-[1.03] hover:bg-[#C82333]"
               >
                 <span>Download CV</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -193,7 +192,7 @@ export default function AboutSection() {
 
               <a
                 href="#contact"
-                className="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-zinc-400 px-7 py-3 text-xs font-bold uppercase tracking-[0.15em] text-[#171412] whitespace-nowrap shrink-0 transition-colors hover:border-[#171412]"
+                className="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-[#F6F2EA]/30 px-7 py-3 text-xs font-bold uppercase tracking-[0.15em] text-[#F6F2EA] whitespace-nowrap shrink-0 transition-colors hover:border-[#F6F2EA] hover:bg-[#F6F2EA]/10"
               >
                 <span>Get in Touch</span>
               </a>
