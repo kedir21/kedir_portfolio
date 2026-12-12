@@ -76,7 +76,7 @@ export default function ContactFooter() {
     <footer
       id="contact"
       ref={footerRef}
-      className="relative z-30 -mt-8 rounded-t-[2rem] border-t border-[#F6F2EA]/12 bg-[linear-gradient(180deg,#4A0C13_0%,#1D0508_55%,#0F0204_100%)] pt-24 pb-12 text-[#F6F2EA] sm:rounded-t-[2.75rem] lg:pt-28"
+      className="relative z-30 -mt-8 rounded-t-[2rem] border-t border-[#F6F2EA]/15 bg-[linear-gradient(180deg,#160407_0%,#0F0204_58%,#080102_100%)] pt-24 pb-12 text-[#F6F2EA] sm:rounded-t-[2.75rem] lg:pt-28"
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <div className="grid grid-cols-1 gap-14 border-b border-[#F6F2EA]/15 pb-16 lg:grid-cols-12 lg:items-start">
@@ -171,7 +171,7 @@ export default function ContactFooter() {
           </div>
 
           {/* Right Inquiry Card */}
-          <div className="contact-reveal rounded-2xl border border-[#F6F2EA]/15 bg-[#120305]/85 p-6 sm:p-8 lg:col-span-6">
+          <div className="contact-reveal rounded-2xl border border-[#F6F2EA]/14 bg-[#22060B]/90 p-6 sm:p-8 lg:col-span-6">
             <h3 className="font-editorial text-3xl font-semibold text-[#F6F2EA]">
               Send a Direct Note
             </h3>
@@ -251,7 +251,7 @@ export default function ContactFooter() {
 
               <button
                 type="submit"
-                className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[#F6F2EA] px-7 py-2.5 text-xs font-bold uppercase tracking-[0.15em] text-[#160406] whitespace-nowrap shrink-0 transition-transform duration-150 hover:scale-[1.02]"
+                className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[#E63946] px-7 py-2.5 text-xs font-bold uppercase tracking-[0.15em] text-white whitespace-nowrap shrink-0 transition-all duration-150 hover:scale-[1.02] hover:bg-[#C92A37]"
               >
                 <span>Send Message</span>
                 <Send className="h-3.5 w-3.5" aria-hidden="true" />

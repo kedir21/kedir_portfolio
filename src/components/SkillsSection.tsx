@@ -120,16 +120,16 @@ export default function SkillsSection({ onSelectProject }: SkillsSectionProps) {
     <section
       id="skills"
       ref={sectionRef}
-      className="relative z-30 -mt-8 rounded-t-[2rem] border-t border-[#F6F2EA]/12 bg-[linear-gradient(180deg,#2F0910_0%,#21060B_100%)] pt-20 pb-24 text-[#F6F2EA] sm:rounded-t-[2.75rem] lg:pt-28 lg:pb-28"
+      className="relative z-30 -mt-8 rounded-t-[2rem] border-t border-[#6E141E]/15 bg-[linear-gradient(180deg,#EFE6DA_0%,#E7DDD0_100%)] pt-20 pb-28 text-[#22060A] sm:rounded-t-[2.75rem] lg:pt-28 lg:pb-32"
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         {/* Header + Interactive Grouping Tabs */}
-        <div className="flex flex-col gap-6 border-b border-[#F6F2EA]/15 pb-8 md:flex-row md:items-end md:justify-between">
+        <div className="flex flex-col gap-6 border-b border-[#6E141E]/15 pb-8 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="font-mono-tabular text-xs font-medium uppercase tracking-[0.2em] text-[#E7C6B5]">
+            <p className="font-mono-tabular text-xs font-semibold uppercase tracking-[0.2em] text-[#8B1E24]">
               04 · Technical Stack
             </p>
-            <h2 className="mt-2 font-editorial text-5xl font-semibold uppercase tracking-tight text-[#F6F2EA] sm:text-7xl">
+            <h2 className="mt-2 font-editorial text-5xl font-semibold uppercase tracking-tight text-[#22060A] sm:text-7xl">
               Core Technologies
             </h2>
           </div>
@@ -137,7 +137,7 @@ export default function SkillsSection({ onSelectProject }: SkillsSectionProps) {
           <div
             role="tablist"
             aria-label="Filter skills by domain"
-            className="flex flex-wrap items-center gap-1 rounded-full border border-[#F6F2EA]/20 bg-[#170407] p-1"
+            className="flex flex-wrap items-center gap-1 rounded-full border border-[#6E141E]/18 bg-[#E3D6C7] p-1"
           >
             {GROUPS.map((item) => {
               const isActive = group === item;
@@ -150,8 +150,8 @@ export default function SkillsSection({ onSelectProject }: SkillsSectionProps) {
                   onClick={() => setGroup(item)}
                   className={`min-h-[36px] rounded-full px-4 py-1.5 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors ${
                     isActive
-                      ? 'bg-[#E63946] text-white'
-                      : 'text-[#D6CEC5] hover:text-[#F6F2EA]'
+                      ? 'bg-[#7A1622] text-[#F6F2EA]'
+                      : 'text-[#4F393D] hover:text-[#22060A]'
                   }`}
                 >
                   {item}
@@ -173,19 +173,23 @@ export default function SkillsSection({ onSelectProject }: SkillsSectionProps) {
                   onClick={() => setActiveSkill(skill)}
                   className={`skill-tile group relative flex flex-col justify-between rounded-2xl border p-6 text-left transition-all duration-200 hover:-translate-y-1 ${
                     isSelected
-                      ? 'border-[#E63946] bg-[#58101A] text-[#F6F2EA] shadow-[0_20px_50px_rgba(230,57,70,0.22)]'
-                      : 'border-[#F6F2EA]/15 bg-[#180407]/80 text-[#F6F2EA] hover:border-[#E7C6B5]/50 hover:bg-[#24070C]'
+                      ? 'border-[#6E141E] bg-[#6E141E] text-[#F6F2EA] shadow-[0_20px_50px_rgba(110,20,30,0.24)]'
+                      : 'border-[#6E141E]/14 bg-white/85 text-[#22060A] hover:border-[#8B1E24]/50 hover:bg-white'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-3">
                     <span
                       className={`transition-transform duration-200 group-hover:scale-110 ${
-                        isSelected ? 'text-[#F6F2EA]' : 'text-[#E7C6B5]'
+                        isSelected ? 'text-[#F3D7C7]' : 'text-[#8B1E24]'
                       }`}
                     >
                       <SkillEmblem id={skill.id} />
                     </span>
-                    <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#D6CEC5]">
+                    <span
+                      className={`text-[10px] font-semibold uppercase tracking-[0.14em] ${
+                        isSelected ? 'text-[#F3D7C7]/85' : 'text-[#6A4C50]'
+                      }`}
+                    >
                       {skill.category}
                     </span>
                   </div>
@@ -194,7 +198,11 @@ export default function SkillsSection({ onSelectProject }: SkillsSectionProps) {
                     <h3 className="font-editorial text-2xl font-semibold tracking-tight">
                       {skill.name}
                     </h3>
-                    <p className="mt-1 text-xs text-[#C7B9AE]">
+                    <p
+                      className={`mt-1 text-xs ${
+                        isSelected ? 'text-[#E7C6B5]' : 'text-[#5E4448]'
+                      }`}
+                    >
                       {skill.projectIds.length > 0
                         ? `Featured in ${skill.projectIds.length} ${
                             skill.projectIds.length === 1 ? 'project' : 'projects'
@@ -208,7 +216,7 @@ export default function SkillsSection({ onSelectProject }: SkillsSectionProps) {
           </div>
 
           {/* Interactive Selected Skill Context Card */}
-          <aside className="rounded-2xl border border-[#F6F2EA]/18 bg-[#180407] p-7 shadow-xl lg:col-span-4 lg:sticky lg:top-24">
+          <aside className="rounded-2xl border border-[#6E141E]/25 bg-[#24060B] p-7 text-[#F6F2EA] shadow-[0_24px_60px_rgba(36,6,11,0.22)] lg:col-span-4 lg:sticky lg:top-24">
             <p className="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.18em] text-[#E7C6B5]">
               {activeSkill.category}
             </p>
@@ -231,7 +239,7 @@ export default function SkillsSection({ onSelectProject }: SkillsSectionProps) {
                       <button
                         type="button"
                         onClick={() => onSelectProject(proj)}
-                        className="flex w-full items-center justify-between rounded-lg border border-[#F6F2EA]/15 bg-[#23060B]/60 px-3.5 py-2.5 text-left text-xs font-semibold text-[#F6F2EA] transition-colors hover:border-[#E63946] hover:bg-[#3A0A12]"
+                        className="flex w-full items-center justify-between rounded-lg border border-[#F6F2EA]/15 bg-[#360911]/70 px-3.5 py-2.5 text-left text-xs font-semibold text-[#F6F2EA] transition-colors hover:border-[#E63946] hover:bg-[#520E18]"
                       >
                         <span>
                           <span className="font-mono-tabular mr-2 text-[#E7C6B5]">

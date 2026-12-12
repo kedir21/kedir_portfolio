@@ -465,19 +465,19 @@ export default function Hero(_props: HeroProps) {
         </div>
       </div>
 
-      {/* Smooth Burgundy Sheet Transition into Act II */}
-      <div className="relative z-20 rounded-t-[2rem] border-t border-[#F6F2EA]/12 bg-[#23060B] px-6 py-7 text-[#F6F2EA] sm:rounded-t-[2.75rem] lg:px-10">
+      {/* Smooth Warm Alabaster Sheet Transition into Act II */}
+      <div className="relative z-20 rounded-t-[2rem] border-t border-[#6E141E]/15 bg-[#F6F0E6] px-6 py-7 text-[#24060B] sm:rounded-t-[2.75rem] lg:px-10">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4">
           <p className="font-editorial text-2xl font-semibold tracking-tight sm:text-3xl">
-            <span className="italic text-[#F3D7C7]">The Architecture</span>
-            <span className="mx-3 text-[#F6F2EA]/30" aria-hidden="true">
+            <span className="italic text-[#8B1E24]">The Architecture</span>
+            <span className="mx-3 text-[#24060B]/25" aria-hidden="true">
               —
             </span>
             <span>Scroll to explore the craft.</span>
           </p>
           <a
             href="#story"
-            className="text-xs font-semibold uppercase tracking-[0.16em] text-[#E7C6B5] transition-colors hover:text-white"
+            className="text-xs font-semibold uppercase tracking-[0.16em] text-[#7A1622] transition-colors hover:text-[#24060B]"
           >
             Continue Story ↓
           </a>

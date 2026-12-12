@@ -115,26 +115,26 @@ export default function ScrollStorySection({
     <section
       id="story"
       ref={containerRef}
-      className="relative bg-[linear-gradient(180deg,#23060B_0%,#390910_52%,#1B0508_100%)] text-[#F6F2EA]"
+      className="relative bg-[linear-gradient(180deg,#F6F0E6_0%,#EFE6D9_58%,#EAE0D2_100%)] text-[#24060B]"
     >
       <div
         ref={stageRef}
         className="relative mx-auto flex min-h-screen max-w-7xl flex-col justify-between px-6 py-12 lg:px-10 lg:py-14"
       >
         {/* Top Stage Bar */}
-        <div className="relative z-20 flex flex-wrap items-center justify-between gap-4 border-b border-[#F6F2EA]/15 pb-5">
+        <div className="relative z-20 flex flex-wrap items-center justify-between gap-4 border-b border-[#6E141E]/15 pb-5">
           <div>
-            <p className="font-mono-tabular text-[11px] font-medium uppercase tracking-[0.18em] text-[#E7C6B5]">
+            <p className="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8B1E24]">
               02 · Interactive Architecture
             </p>
-            <h2 className="mt-1 font-editorial text-3xl font-semibold tracking-tight text-[#F6F2EA] sm:text-4xl">
+            <h2 className="mt-1 font-editorial text-3xl font-semibold tracking-tight text-[#24060B] sm:text-4xl">
               The Engineering Craft
             </h2>
           </div>
 
           <a
             href="#projects"
-            className="inline-flex items-center gap-2 rounded-full border border-[#F6F2EA]/30 bg-[#160406]/50 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#F6F2EA] transition-colors hover:border-[#E63946] hover:bg-[#9E1B28]"
+            className="inline-flex items-center gap-2 rounded-full border border-[#6E141E]/25 bg-white/75 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#24060B] transition-colors hover:border-[#8B1E24] hover:bg-[#8B1E24] hover:text-white"
           >
             <span>Skip to Projects</span>
             <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
@@ -144,23 +144,23 @@ export default function ScrollStorySection({
         {/* Center 3D Choreography Stage */}
         <div className="perspective-1200 relative my-auto flex flex-1 flex-col items-center justify-center py-10 lg:min-h-[600px]">
           <div className="story-intro-header mb-6 text-center lg:absolute lg:top-6 lg:inset-x-0 lg:mb-0">
-            <p className="font-editorial text-2xl italic text-[#F3D7C7] sm:text-3xl">
+            <p className="font-editorial text-2xl italic text-[#6E141E] sm:text-3xl">
               Layered in precision — React, Next.js, Node.js &amp; Databases
             </p>
           </div>
 
           <div className="story-converge-header pointer-events-none hidden text-center lg:block lg:absolute lg:top-4 lg:inset-x-0 lg:z-30 lg:opacity-0">
-            <p className="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.2em] text-[#E7C6B5]">
+            <p className="font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.2em] text-[#8B1E24]">
               03 · Unified System
             </p>
-            <h3 className="mt-1 font-editorial text-4xl font-semibold uppercase tracking-tight text-[#F6F2EA] sm:text-5xl">
+            <h3 className="mt-1 font-editorial text-4xl font-semibold uppercase tracking-tight text-[#24060B] sm:text-5xl">
               Engineered To Perform.
             </h3>
           </div>
 
           <div
             aria-hidden="true"
-            className="story-spine pointer-events-none hidden h-[440px] w-px bg-gradient-to-b from-transparent via-[#E7C6B5]/45 to-transparent lg:block"
+            className="story-spine pointer-events-none hidden h-[440px] w-px bg-gradient-to-b from-transparent via-[#8B1E24]/35 to-transparent lg:block"
           />
 
           <div className="grid w-full grid-cols-1 gap-4 sm:grid-cols-2 lg:pointer-events-none lg:absolute lg:inset-0 lg:flex lg:items-center lg:justify-center">
@@ -171,12 +171,12 @@ export default function ScrollStorySection({
                   key={project.id}
                   type="button"
                   onClick={() => onSelectProject(project)}
-                  className={`${cardClass} pointer-events-auto group preserve-3d relative overflow-hidden rounded-xl border border-[#F6F2EA]/20 bg-[#180407] p-2 text-left shadow-[0_24px_60px_rgba(0,0,0,0.45)] transition-shadow duration-200 hover:border-[#E63946] hover:shadow-[0_28px_70px_rgba(230,57,70,0.22)] lg:absolute lg:w-[270px] focus-visible:outline-2 focus-visible:outline-[#E7C6B5]`}
+                  className={`${cardClass} pointer-events-auto group preserve-3d relative overflow-hidden rounded-xl border border-[#6E141E]/18 bg-white/95 p-2 text-left shadow-[0_24px_60px_rgba(61,10,17,0.14)] transition-shadow duration-200 hover:border-[#8B1E24] hover:shadow-[0_28px_70px_rgba(139,30,36,0.22)] lg:absolute lg:w-[270px] focus-visible:outline-2 focus-visible:outline-[#8B1E24]`}
                 >
-                  <div className="flex items-center gap-1.5 border-b border-[#F6F2EA]/10 px-2 pb-1.5">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#E63946]" />
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#F6F2EA]/30" />
-                    <span className="font-mono-tabular ml-auto text-[9px] text-[#D6CEC5]">
+                  <div className="flex items-center gap-1.5 border-b border-[#6E141E]/10 px-2 pb-1.5">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#8B1E24]" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#24060B]/20" />
+                    <span className="font-mono-tabular ml-auto text-[9px] text-[#5E4448]">
                       {project.index} · {project.category}
                     </span>
                   </div>
@@ -190,10 +190,10 @@ export default function ScrollStorySection({
                     />
                   </div>
                   <div className="mt-2 flex items-center justify-between px-1">
-                    <p className="truncate font-editorial text-base font-semibold text-[#F6F2EA]">
+                    <p className="truncate font-editorial text-base font-semibold text-[#24060B]">
                       {project.title}
                     </p>
-                    <span className="text-[10px] font-semibold uppercase tracking-wider text-[#E7C6B5]">
+                    <span className="text-[10px] font-semibold uppercase tracking-wider text-[#8B1E24]">
                       Open →
                     </span>
                   </div>
@@ -201,17 +201,17 @@ export default function ScrollStorySection({
               );
             })}
 
-            <div className="story-code-float pointer-events-auto col-span-1 sm:col-span-2 rounded-xl border border-[#F6F2EA]/25 bg-[#120305] p-4 text-[#F6F2EA] shadow-2xl lg:relative lg:z-20 lg:w-[250px]">
+            <div className="story-code-float pointer-events-auto col-span-1 sm:col-span-2 rounded-xl border border-[#6E141E]/35 bg-[#24060B] p-4 text-[#F6F2EA] shadow-[0_26px_65px_rgba(36,6,11,0.3)] lg:relative lg:z-20 lg:w-[250px]">
               <div className="flex items-center justify-between border-b border-[#F6F2EA]/12 pb-2">
-                <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-widest text-[#E7C6B5]">
+                <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-widest text-[#F3D7C7]">
                   <Code2 className="h-3.5 w-3.5" aria-hidden="true" />
                   Core Stack
                 </span>
-                <span className="font-mono-tabular text-[10px] text-[#C7B9AE]">
+                <span className="font-mono-tabular text-[10px] text-[#D6CEC5]">
                   Full-Stack
                 </span>
               </div>
-              <pre className="mt-2.5 font-mono-tabular text-[11px] leading-relaxed text-[#F6F2EA]/90">
+              <pre className="mt-2.5 font-mono-tabular text-[11px] leading-relaxed text-[#F6F2EA]/92">
 {`export async function build() {
   ui: ['React', 'Next.js'],
   api: ['Node.js', 'REST'],
@@ -225,57 +225,57 @@ export default function ScrollStorySection({
           <div aria-hidden="true" className="pointer-events-none hidden lg:block">
             <div className="story-callout absolute top-24 left-6 flex items-center gap-3">
               <div className="text-right">
-                <p className="font-editorial text-lg italic text-[#F6F2EA]">
+                <p className="font-editorial text-lg italic text-[#24060B]">
                   Component Architecture
                 </p>
-                <p className="text-[11px] text-[#D6CEC5]">React · Next.js · Tailwind</p>
+                <p className="text-[11px] text-[#5E4448]">React · Next.js · Tailwind</p>
               </div>
-              <span className="h-px w-14 bg-[#E7C6B5]/45" />
-              <Globe className="h-4 w-4 text-[#E7C6B5]" />
+              <span className="h-px w-14 bg-[#8B1E24]/45" />
+              <Globe className="h-4 w-4 text-[#8B1E24]" />
             </div>
 
             <div className="story-callout absolute top-28 right-6 flex items-center gap-3">
-              <Cpu className="h-4 w-4 text-[#E7C6B5]" />
-              <span className="h-px w-14 bg-[#E7C6B5]/45" />
+              <Cpu className="h-4 w-4 text-[#8B1E24]" />
+              <span className="h-px w-14 bg-[#8B1E24]/45" />
               <div>
-                <p className="font-editorial text-lg italic text-[#F6F2EA]">
+                <p className="font-editorial text-lg italic text-[#24060B]">
                   Intelligent APIs
                 </p>
-                <p className="text-[11px] text-[#D6CEC5]">OpenAI · Stripe · TMDB</p>
+                <p className="text-[11px] text-[#5E4448]">OpenAI · Stripe · TMDB</p>
               </div>
             </div>
 
             <div className="story-callout absolute bottom-20 left-6 flex items-center gap-3">
               <div className="text-right">
-                <p className="font-editorial text-lg italic text-[#F6F2EA]">
+                <p className="font-editorial text-lg italic text-[#24060B]">
                   Relational &amp; Cloud Data
                 </p>
-                <p className="text-[11px] text-[#D6CEC5]">MySQL · MongoDB · Supabase</p>
+                <p className="text-[11px] text-[#5E4448]">MySQL · MongoDB · Supabase</p>
               </div>
-              <span className="h-px w-14 bg-[#E7C6B5]/45" />
-              <Database className="h-4 w-4 text-[#E7C6B5]" />
+              <span className="h-px w-14 bg-[#8B1E24]/45" />
+              <Database className="h-4 w-4 text-[#8B1E24]" />
             </div>
 
             <div className="story-callout absolute right-6 bottom-24 flex items-center gap-3">
-              <Code2 className="h-4 w-4 text-[#E7C6B5]" />
-              <span className="h-px w-14 bg-[#E7C6B5]/45" />
+              <Code2 className="h-4 w-4 text-[#8B1E24]" />
+              <span className="h-px w-14 bg-[#8B1E24]/45" />
               <div>
-                <p className="font-editorial text-lg italic text-[#F6F2EA]">
+                <p className="font-editorial text-lg italic text-[#24060B]">
                   Real-Time &amp; Routing
                 </p>
-                <p className="text-[11px] text-[#D6CEC5]">TypeScript · Node.js</p>
+                <p className="text-[11px] text-[#5E4448]">TypeScript · Node.js</p>
               </div>
             </div>
           </div>
         </div>
 
-        <div className="relative z-20 flex flex-wrap items-center justify-between gap-4 border-t border-[#F6F2EA]/15 pt-5 text-xs">
-          <p className="text-[#D6CEC5]">
+        <div className="relative z-20 flex flex-wrap items-center justify-between gap-4 border-t border-[#6E141E]/15 pt-5 text-xs">
+          <p className="text-[#5E4448]">
             Click any interactive preview above to inspect implementation details.
           </p>
           <a
             href="#projects"
-            className="font-semibold uppercase tracking-[0.16em] text-[#E7C6B5] transition-colors hover:text-white"
+            className="font-semibold uppercase tracking-[0.16em] text-[#8B1E24] transition-colors hover:text-[#24060B]"
           >
             Continue to Full Gallery ↓
           </a>
